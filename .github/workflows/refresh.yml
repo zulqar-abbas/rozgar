@@ -32,9 +32,13 @@ jobs:
       - run: npm ci
       - name: Remember when each job was last seen, also when the last update was not merged
         run: |
-          git fetch --depth=1 origin '+refs/heads/refresh/*:refs/remotes/origin/refresh/*'
-          newest=$(git for-each-ref --sort=-committerdate --count=1 --format='%(refname)' refs/remotes/origin/refresh)
-          if [ -n "$newest" ] && git show "$newest:data/last-seen.json" > /tmp/last-seen.json; then cp /tmp/last-seen.json data/last-seen.json; fi
+          earlier=$(git ls-remote origin 'refs/heads/refresh/*')
+          if [ -n "$earlier" ]; then
+            git fetch --depth=1 origin '+refs/heads/refresh/*:refs/remotes/origin/refresh/*'
+            newest=$(git for-each-ref --sort=-committerdate --count=1 --format='%(refname)' refs/remotes/origin/refresh)
+            git show "$newest:data/last-seen.json" > "$RUNNER_TEMP/last-seen.json"
+            cp "$RUNNER_TEMP/last-seen.json" data/last-seen.json
+          fi
       - name: Check every job and look for new ones
         run: npm run refresh -- --write
       - name: Show the report
