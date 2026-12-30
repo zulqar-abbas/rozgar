@@ -95,7 +95,7 @@ describe("mistakes and dead ends", () => {
     expect(f.jobs.map((j) => j.id)).toEqual(expect.arrayContaining(["react-johar", "python"]));
     expect(f.notes.join(" ")).toContain("at least one");
   });
-  it("never loosens away what the search is about", () => { expect(ids("cobol developer")).not.toContain("python"); expect(ids("asdfgh")).toEqual([]); });
+  it("never loosens away what the search is about, and says what is missing", () => { expect(find("cobol developer").notes.join(" ")).toContain("cobol"); expect(ids("cobol developer")).not.toContain("python"); expect(ids("asdfgh")).toEqual([]); });
 });
 
 describe("showing what was read", () => {

@@ -28,8 +28,12 @@ test("MCP, the HTTP address and the site agree", async ({ page, request, baseURL
 // Catches: match_jobs ignoring spelling, hiding unknown skills, or returning unranked jobs.
 test("an agent can match a person and read one job", async ({ baseURL }) => {
   const client = await connect(baseURL ?? "");
-  const found = await call(client, "match_jobs", { skills: ["nodejs", "node.js", "typescript", "react"], fields: ["full-stack"], years: 5, city: "lahore", limit: 10 });
-  expect(found.skills_not_recognised).toEqual(["nodejs"]);
+  const found = await call(client, "match_jobs", { skills: ["nodejs", "node.js", "reactjs", "postgres", "cobol"], fields: ["fullstack"], years: 5, city: "lahore", limit: 10 });
+  expect(found.skills_not_recognised).toEqual(["cobol"]);
+  expect(found.jobs.some((j) => j.skills_missing?.includes("Node.js"))).toBe(false);
+  const spelled = await call(client, "search_jobs", { skills: ["nodejs"], fields: ["back end"], cities: ["lahore"] });
+  const exact = await call(client, "search_jobs", { skills: ["Node.js"], fields: ["Backend"], cities: ["Lahore"] });
+  expect([spelled.total, exact.total > 0]).toEqual([exact.total, true]);
   const scores = found.jobs.map((j) => j.score ?? 0);
   expect(scores).toEqual(scores.toSorted((a, b) => b - a));
   const one = await client.callTool({ name: "get_job", arguments: { id: found.jobs[0]?.id } });

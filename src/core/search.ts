@@ -20,6 +20,9 @@ export interface Found {
 }
 export interface Places { cities: string[]; /** The one area named, such as "Johar Town". */ area: string | null; remote: boolean; /** The search text without them. */ without: string }
 export interface JobSearch {
+  /** The site's own names for a skill or a kind of work, however they were written. Null when unknown. */
+  skill(text: string): string | null;
+  field(text: string): string | null;
   /** The places a text names, without searching. */
   places(text: string): Places;
   find(filters: Filters, today: string): Found;
@@ -204,7 +207,7 @@ export const createSearch = (jobs: readonly Job[]): JobSearch => {
     const lost = query.parts.filter((p) => p.meaning.kind === "word" && !p.not && ((/^\d+$/.test(p.meaning.word) && query.parts.length > 1) || !(vocabulary.knows(p.meaning.word) || (p.meaning.prefix && vocabulary.startsAny(p.meaning.word))) || ![...entries.values()].some((e) => fitOf(e, p.meaning, today)[0] !== NO)));
     const about = query.parts.some((p) => !p.not && SUBJECT.has(p.meaning.kind) && !lost.includes(p));
     // "cobol developer" with no COBOL jobs must not turn into every developer job.
-    if (!about && lost.some((p) => p.meaning.kind === "word" && !/^\d+$/.test(p.meaning.word))) return { jobs: [], best: 0, notes };
+    if (!about && lost.some((p) => p.meaning.kind === "word" && !/^\d+$/.test(p.meaning.word))) return { jobs: [], best: 0, notes: [...notes, `No open job mentions ${names(lost.map((p) => `“${partLabel(p) ?? ""}”`))}.`] };
     if (lost.length > 0) notes.push(`Nothing fits ${names(lost.map((p) => `“${partLabel(p) ?? ""}”`))}, so that was left out.`);
     const groups = groupsOf(query.parts.filter((p) => !lost.includes(p)));
     for (const strict of [true, false]) {
@@ -257,5 +260,5 @@ export const createSearch = (jobs: readonly Job[]): JobSearch => {
     if (filters.sort === "pay") return { ...found, jobs: result.jobs.toSorted((a, b) => payOrder(b) - payOrder(a) || newest(a, b)), best: result.jobs.length };
     return { ...found, jobs: result.jobs, best: result.best };
   };
-  return { find, places: (text) => placesIn(readQuery(text, vocabulary)), run: (filters, today) => find(filters, today).jobs };
+  return { find, skill: vocabulary.skill, field: vocabulary.field, places: (text) => placesIn(readQuery(text, vocabulary)), run: (filters, today) => find(filters, today).jobs };
 };

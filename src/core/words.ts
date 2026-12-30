@@ -148,6 +148,10 @@ const key = (phrase: string): string => tokenize(phrase).map((t) => t.norm).join
 const COMPANY_TAIL = /^(technologies|technology|solutions|solution|pvt|private|ltd|limited|llc|inc|co|group|software|systems|services|global|international|pakistan|labs|tech|digital|studio|consultancy)$/;
 
 export interface Vocabulary {
+  /** The site's own name for a skill written any common way ("nodejs", "postgres", "ML"), or null. */
+  skill(text: string): string | null;
+  /** The site's own name for a kind of work ("fullstack", "devops", "QA"), or null. */
+  field(text: string): string | null;
   /** The meaning of a phrase of already cleaned words, or null. */
   meaning(phrase: string): Meaning | null;
   company(phrase: string, words: number): Meaning | null;
@@ -231,7 +235,21 @@ export const buildVocabulary = (jobs: readonly Job[], skillNames: readonly strin
   const cityWords = [...phrases].filter(([k, m]) => m.kind === "city" && !k.includes(" ")).map(([k]) => k);
   const remembered = new Map<string, string | null>();
 
+  const lookup = (text: string): Meaning | undefined => phrases.get(key(text));
+  const fields = new Map([...new Set(jobs.map((j) => j.field))].map((f) => [f.toLowerCase(), f]));
   return {
+    skill: (text) => {
+      const exact = skillNames.find((s) => s.toLowerCase() === text.trim().toLowerCase());
+      if (exact) return exact;
+      const m = lookup(text);
+      return m?.kind === "skill" ? m.skill : m?.kind === "role" ? m.skill ?? null : null;
+    },
+    field: (text) => {
+      const exact = fields.get(text.trim().toLowerCase());
+      if (exact) return exact;
+      const m = lookup(text);
+      return m?.kind === "role" ? (m.fields?.[0] ?? m.near?.[0] ?? null) : null;
+    },
     meaning: (phrase) => phrases.get(phrase) ?? phrases.get(phrase.split(" ").map(singular).join(" ")) ?? null,
     company: (phrase, count) => {
       const names = companies.get(phrase);

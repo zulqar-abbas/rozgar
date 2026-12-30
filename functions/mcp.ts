@@ -1,13 +1,12 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { z } from "zod";
-import { SKILL_NAMES } from "../src/core/cv";
 import { applyFilters, MODES, NO_FILTERS, type Filters } from "../src/core/filters";
 import { payText, placeText, yearsText } from "../src/core/format";
 import { rankJobs, type Match } from "../src/core/match";
 import { allSkills, isOpen, type Job } from "../src/core/schema";
 import { SITE_ID } from "../src/core/site";
-import { byId, checkedOn, CORS, jobs, realValues, search, today, unavailable, values } from "./_shared";
+import { byId, checkedOn, CORS, jobs, realValues, search, today, unavailable, unknown, values } from "./_shared";
 
 const MAX_BODY = 64 * 1024;
 /** Calls in one request. Old clients may send a few together; a hundred searches for the price of one request is abuse. */
@@ -62,15 +61,16 @@ const toFilters = (a: FilterArgs): Filters => ({
   ...NO_FILTERS, q: a.query ?? "", cities: realValues("cities", a.cities), areas: realValues("areas", a.areas), modes: a.modes ?? [], fields: realValues("fields", a.fields), skills: realValues("skills", a.skills),
   allSkills: a.every_skill ?? false, years: a.years ?? null, minPay: a.min_pay_pkr ?? null, days: a.posted_within_days ?? null,
 });
-const SKILL_SPELLING = new Map(SKILL_NAMES.map((s) => [s.toLowerCase(), s]));
 
 /** A new server per request: the service keeps no sessions, which is what lets it run on a free plan. */
 const createServer = (): McpServer => {
   const server = new McpServer({ name: SITE_ID, version: "1.0.0" }, { instructions: `${jobs.length} checked job openings at technology companies in Pakistan, last checked ${checkedOn}. ${NOTE}` });
 
   server.registerTool("search_jobs", { title: "Search jobs", description: `Search open tech jobs in Pakistan by text and filters. ${NOTE}`, inputSchema: { ...filterShape, ...paging, sort: z.enum(["best", "newest", "pay"]).default("best") }, annotations: READ_ONLY }, (args) => {
-    const { jobs: found, best, read, notes } = search.find({ ...toFilters(args), sort: args.sort }, today());
-    return answer({ total: found.length, best_matches: best, read_as: read.map((r) => r.label), notes, checked_on: checkedOn, jobs: found.slice(args.offset, args.offset + args.limit).map(brief) });
+    const filters = toFilters(args);
+    const { jobs: found, best, read, notes } = search.find({ ...filters, sort: args.sort }, today());
+    const odd = (["cities", "areas", "fields", "skills"] as const).flatMap((key) => unknown(key, filters[key]));
+    return answer({ total: found.length, best_matches: best, read_as: read.map((r) => r.label), notes, ...(odd.length > 0 ? { filters_not_recognised: odd, hint: "Get the exact values from list_filters, or put the words in query" } : {}), checked_on: checkedOn, jobs: found.slice(args.offset, args.offset + args.limit).map(brief) });
   });
 
   server.registerTool("match_jobs", {
@@ -79,13 +79,13 @@ const createServer = (): McpServer => {
     inputSchema: { skills: z.array(z.string().max(80)).min(1).max(60), fields: strings.describe("Kinds of work, for example 'Full-stack'"), years: filterShape.years, city: z.string().max(60).optional(), area: z.string().max(60).optional().describe("Neighbourhood, for example 'Johar Town'"), only_modes: filterShape.modes, ...paging },
     annotations: READ_ONLY,
   }, (args) => {
-    const skills = args.skills.map((s) => SKILL_SPELLING.get(s.trim().toLowerCase()) ?? s);
+    const skills = [...new Set(realValues("skills", args.skills))];
     const pool = applyFilters(jobs, { ...NO_FILTERS, modes: args.only_modes ?? [] }, today());
     const city = args.city ? realValues("cities", [args.city])[0] ?? null : null;
     // Areas are stored as "City/Area", so the known spelling is looked up in that form.
     const area = city && args.area ? realValues("areas", [`${city}/${args.area.trim()}`])[0]?.slice(city.length + 1) ?? null : null;
     const ranked = rankJobs(pool, { skills, fields: realValues("fields", args.fields), years: args.years ?? null, city, area });
-    return answer({ total: ranked.length, checked_on: checkedOn, skills_not_recognised: args.skills.filter((s) => !SKILL_SPELLING.has(s.trim().toLowerCase())), jobs: ranked.slice(args.offset, args.offset + args.limit).map(briefMatch) });
+    return answer({ total: ranked.length, checked_on: checkedOn, skills_not_recognised: unknown("skills", skills), jobs: ranked.slice(args.offset, args.offset + args.limit).map(briefMatch) });
   });
 
   server.registerTool("get_job", { title: "Get one job", description: `Everything known about one job, by the id from a search. ${NOTE}`, inputSchema: { id: z.string().max(120) }, annotations: READ_ONLY }, ({ id }) => {

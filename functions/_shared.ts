@@ -19,8 +19,10 @@ const LISTS = ["cities", "areas", "fields", "skills"] as const satisfies readonl
 export const values = Object.fromEntries(LISTS.map((key) => [key, [...countOptions(jobs, NO_FILTERS, key, checkedOn)].toSorted((a, b) => b[1] - a[1])])) as Record<(typeof LISTS)[number], [string, number][]>;
 const spelling = Object.fromEntries(LISTS.map((key) => [key, new Map(values[key].map(([v]) => [v.toLowerCase(), v]))])) as Record<(typeof LISTS)[number], Map<string, string>>;
 
-/** Agents rarely know exact spellings, so "node.js" and "lahore" become the real values. Unknown ones are passed on and match nothing. */
-export const realValues = (key: (typeof LISTS)[number], given: readonly string[] | undefined): string[] => (given ?? []).map((g) => spelling[key].get(g.trim().toLowerCase()) ?? g);
+/** Agents rarely know exact spellings, so "nodejs", "fullstack" and "lahore" become the real values. Unknown ones are passed on and match nothing. */
+export const realValues = (key: (typeof LISTS)[number], given: readonly string[] | undefined): string[] => (given ?? []).map((g) => spelling[key].get(g.trim().toLowerCase()) ?? (key === "skills" ? search.skill(g) : key === "fields" ? search.field(g) : null) ?? g);
+/** Which of these values the list does not know, so an agent can be told instead of getting a silent zero. */
+export const unknown = (key: (typeof LISTS)[number], real: readonly string[]): string[] => real.filter((v) => !spelling[key].has(v.toLowerCase()) && !(key === "skills" && search.skill(v)));
 
 /** Read per request: workers have no clock at start-up, and jobs must drop off when their closing day ends in Pakistan. */
 export const today = (): string => todayInPakistan(new Date());
