@@ -116,7 +116,7 @@ describe("both computers together", () => {
   });
   it("goes on without a broken file, and says so in the report", async () => {
     const r = await refresh(net(true), input({ help: "{ not json" }), [], TODAY);
-    expect(r.files[".refresh/report.md"]).toContain("could not be read");
+    expect(r.files[".refresh/report.md"]).toContain("The answers of the second computer could not be read");
     expect(Object.keys(r.files)).not.toContain("data/jobs.source.json");
   });
   it("neither computer visits a company that asked to be left out", async () => {

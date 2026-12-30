@@ -60,7 +60,12 @@ case "${1:-install}" in
 </dict></plist>
 PLIST
     plutil -lint -s "$TIMER"
-    launchctl bootstrap "gui/$UID" "$TIMER"
+    # Right after stopping the old timer macOS can refuse the new one for a moment.
+    for try in 1 2 3 4 5; do
+      if launchctl bootstrap "gui/$UID" "$TIMER" 2>/dev/null; then break; fi
+      if [ "$try" = 5 ]; then echo "macOS did not accept the timer. Run this again in a minute."; exit 1; fi
+      sleep 2
+    done
     echo "Ready. It runs on Sunday and Wednesday at 9 in the evening. To try it now: scripts/mac/install.sh now" ;;
   *) echo "Use: install.sh [install | now | status | uninstall]"; exit 1 ;;
 esac
