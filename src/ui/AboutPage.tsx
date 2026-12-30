@@ -12,8 +12,8 @@ export const AboutPage = ({ data, onBack }: { data: SiteData | null; onBack: () 
     <p>The problem was, I had to open many job portals and company sites, one by one. And many times a portal had a job that was not on the company's own site. So I did not know if that job was real or not.</p>
     <p>So I asked Claude to make a list, and to keep only the jobs that are also on the company's own site. It did. Then I thought, why keep it to myself?</p>
     {data && <p>Right now it has {data.jobs.length.toLocaleString("en-US")} jobs from {new Set(data.jobs.map((j) => j.company)).size.toLocaleString("en-US")} companies, checked on {dateText(data.checkedOn)}. You can search by area, company or title. You can also add your CV, and it scores the jobs against it. Your CV stays in your browser.</p>}
-    <p>To be honest, it will have mistakes. Jobs close, and some details can be wrong. So please check the company's page before you apply.</p>
-    <p>It is open source, so it is as much yours as mine. If you have an update, or you want to change something, just do it :)</p>
+    <p>This is not perfect. It is something that works for me, so I am sharing it. A robot reads the company sites, and it can miss a job or get a detail wrong. So please check the company's page before you apply.</p>
+    <p>It is open source, so it is as much yours as mine. If something feels off, or you want to add something, go ahead and do it :)</p>
     <div className="do">
       <a className="pill" href={REPO} target="_blank" rel="noopener noreferrer">Open it on GitHub</a>
       <a className="save" href={`${REPO}/issues/new/choose`} target="_blank" rel="noopener noreferrer">Report or add a job</a>
