@@ -33,7 +33,7 @@ for (const job of jobs) {
   const body = `<main class="ai"><h1>${esc(title)}</h1><dl>${facts}</dl><p><a href="${esc(job.url)}" rel="noopener noreferrer">Open the original post</a></p><p><a href="/">All jobs</a></p></main>`;
   await save(`jobs/${job.id}`, page(title, `${title}. ${placeText(job)}.`, `/jobs/${job.id}`, body, `<link rel="alternate" type="text/markdown" href="/jobs/${job.id}.md" />`));
 }
-await save("about", page(`Why this exists: ${SITE_NAME}`, "Job portals kept showing jobs the company's own site did not have. So this list keeps only the ones that are really there.", "/about", ""));
+await save("about", page(`Why this exists: ${SITE_NAME}`, "Software house jobs are spread over many websites, and none let me search by my own area. So this is one list, from the companies' own career pages.", "/about", ""));
 await save("ai", page(`Use ${SITE_NAME} from Claude or ChatGPT`, "MCP server, OpenAPI and plain files for AI agents.", "/ai", ""));
 // Wrong and closed addresses get the same app, which explains itself, but with a real "not found" answer so search engines drop them.
 await writeFile(join(dist, "404.html"), page(`Not found: ${SITE_NAME}`, "This page is gone.", "/", `<main class="ai"><h1>This page is gone</h1><p>The job may have closed. <a href="/">See the jobs that are open</a></p></main>`, `<meta name="robots" content="noindex" />`));
