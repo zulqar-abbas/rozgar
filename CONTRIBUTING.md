@@ -5,11 +5,11 @@ You do not need to ask first. Small fixes are very welcome.
 ## Fix, add or remove a job
 Not a developer? [Open an issue](https://github.com/zulqar-abbas/rozgar/issues/new/choose) and paste the link. That is enough.
 
-To do it yourself, edit `data/jobs.source.json`:
+To do it yourself, edit `data/jobs.source.json`. Each job is one line:
 
-- **Closed job:** delete its whole block
-- **Wrong detail:** change that line
-- **New job:** copy a similar block and change it
+- **Closed job:** delete its line
+- **Wrong detail:** change it in that job's line
+- **New job:** copy a similar line and change it. Add the company to `data/companies.json` too, so its jobs are checked again later
 
 What matters:
 - The job must be on the **company's own site** or its own careers page. `url` is that page, and `confirmedOn` is `"company"`. A job seen only on a job portal does not go in, however real it looks

@@ -16,7 +16,7 @@ The problem was, I had to open many job portals and company sites, one by one. A
 
 So I asked Claude to make a list, and to keep only the jobs that are also on the company's own site. It did. Then I thought, why keep it to myself?
 
-It is open source, so it is as much yours as mine. If you have an update, or you want to change something, just do it :)
+It is open source, so it is as much yours as mine. If something feels off, or you want to add something, go ahead and do it :)
 
 ## What you can do with it
 - Search in plain words: `react developer johar town 3 years 100k`
@@ -25,7 +25,7 @@ It is open source, so it is as much yours as mine. If you have an update, or you
 - Save jobs. They are remembered in your browser only
 - Ask from Claude or ChatGPT, through the address `/mcp`
 
-It will have mistakes. Jobs close, and some details can be wrong. Please check the company's page before you apply.
+**This is not perfect.** It is something that works for me, so I am sharing it. A robot reads the company sites. Some sites block it, and it can miss a job or get a detail wrong. Please check the company's page before you apply.
 
 ## Fix or add a job
 The easy way: [open an issue](https://github.com/zulqar-abbas/rozgar/issues/new/choose). No code needed.

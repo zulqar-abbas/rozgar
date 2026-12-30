@@ -10,6 +10,7 @@ public/openapi.json
 public/sitemap.xml
 public/robots.txt
 src/generated/
+.refresh/
 test-results/
 playwright-report/
 .env*
