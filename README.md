@@ -1,6 +1,6 @@
 <h1><img src="public/icon.svg" width="30" height="30" alt=""> Rozgar</h1>
 
-Tech jobs in Pakistan that are really on the company's own site.
+Tech jobs in Pakistan from the companies' own career pages, that you can search by area, role and skills.
 
 [![Check](https://github.com/zulqar-abbas/rozgar/actions/workflows/check.yml/badge.svg)](https://github.com/zulqar-abbas/rozgar/actions/workflows/check.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-a4f069)](LICENSE)
@@ -10,11 +10,11 @@ Tech jobs in Pakistan that are really on the company's own site.
 ![Rozgar with a search for React jobs in Johar Town and one job open](docs/screenshot.png)
 
 ## Why this exists
-I was looking at jobs in software houses, mostly in Lahore.
+I was going through software house jobs, and they are everywhere. Some companies post them on their own website. Some use Workable, Greenhouse or Ashby. And some use Rozee, Mustakbil or Indeed. So I had to juggle many websites, one by one.
 
-The problem was, I had to open many job portals and company sites, one by one. And many times a portal had a job that was not on the company's own site. So I did not know if that job was real or not.
+And still I could not search the way I wanted. For example, I am in Johar Town. Which software houses near me are hiring for my role, with my skills?
 
-So I asked Claude to make a list, and to keep only the jobs that are also on the company's own site. It did. Then I thought, why keep it to myself?
+So I asked Claude to make one list, with proper filters. It went through the companies' own career pages and put the jobs in one place. Then I thought, why keep it to myself?
 
 It is open source, so it is as much yours as mine. If something feels off, or you want to add something, go ahead and do it :)
 
