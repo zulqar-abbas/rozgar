@@ -10,9 +10,9 @@ export const groupBy = <T,>(items: readonly T[], key: (item: T) => string): Map<
   return groups;
 };
 
-/** What a run writes, by path. The list itself is only among them when `save` is true. */
-export const filesFor = (decision: Decision, report: string, save: boolean): Record<string, string> => ({
+/** What a run writes, by path. The list itself is only among them when `save` is true. `blocked`: companies this computer could not read. */
+export const filesFor = (decision: Decision, report: string, save: boolean, blocked: readonly string[]): Record<string, string> => ({
   ".refresh/report.md": report,
   ".refresh/decision.json": JSON.stringify(decision, null, 1),
-  ...(save ? { "data/jobs.source.json": datasetText(decision.dataset), "data/last-seen.json": `${JSON.stringify(decision.lastSeen, null, 1)}\n` } : {}),
+  ...(save ? { "data/jobs.source.json": datasetText(decision.dataset), "data/last-seen.json": `${JSON.stringify(decision.lastSeen, null, 1)}\n`, "data/blocked.json": `${JSON.stringify(blocked.toSorted(), null, 1)}\n` } : {}),
 });

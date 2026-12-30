@@ -123,7 +123,9 @@ export const checkPage = (page: Page, address: string, title: string, careers: r
   if (!isList && pathOf(page.url) !== pathOf(address) && /^\/?(careers?|jobs?|vacancies|openings|join-us|about(-us)?|contact(-us)?)?$/i.test(pathOf(page.url).replace(/^\/[a-z]{2}(?=\/|$)/, ""))) return { state: "gone", reason: "its link now opens a general page" };
   const text = textOf(page.body), shown = showsTitle(text, title);
   if (isList) return shown || showsTitle(page.body, title) ? { state: "open" } : { state: "unsure", reason: "the careers page opens but does not show the title" };
-  const closed = shown ? closedNear(partsOf(text, title)) : closedIn(text.slice(0, LONGEST));
+  // A "filled" banner can also stand above the title, where a menu may use the same words.
+  const top = (): Closed | null => { const c = closedIn(text.slice(0, NEAR)); return c && { ...c, sure: false }; };
+  const closed = shown ? closedNear(partsOf(text, title)) ?? top() : closedIn(text.slice(0, LONGEST));
   if (closed) return closed.sure ? { state: "gone", reason: `the page says: ${closed.words}` } : { state: "unsure", reason: `the page says "${closed.words}", maybe about another job` };
   if (NOT_FOUND.test(`${firstText(page.body, "title")} ${firstText(page.body, "h1")}`)) return { state: "unsure", reason: "the page says it was not found" };
   const read = shown ? readJob(page, address, title, careers, today) : null;

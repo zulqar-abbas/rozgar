@@ -42,8 +42,10 @@ export const decide = (before: Dataset, lastSeen: LastSeen, visits: readonly Vis
   const removed: Removed[] = [], moved: Decision["moved"] = [], unconfirmed: Decision["unconfirmed"] = [], kept: Job[] = [];
   const seen: Record<string, string> = {};
   for (const job of before.jobs) {
-    const check = byCompany.get(job.company)?.checks.get(job.id) ?? { state: "unsure" as const, reason: "its company was not visited" };
-    const last = lastSeen[job.id] ?? before.checkedOn, days = daysBetween(last, today);
+    const last = lastSeen[job.id] ?? before.checkedOn, said = byCompany.get(job.company)?.checks.get(job.id) ?? { state: "unsure" as const, reason: "its company was not visited" };
+    // An earlier "closed" from the second computer is overtaken when the job was seen open after that.
+    const check = said.on !== undefined && said.on < last && said.state !== "open" ? { state: "unsure" as const, reason: "it was called closed, and seen open after that" } : said;
+    const days = daysBetween(last, today);
     if (left.has(job.company)) removed.push({ job, reason: "the company asked not to be listed" });
     else if (job.closes !== null && job.closes < today) removed.push({ job, reason: `its closing date was ${job.closes}` });
     else if (check.state === "gone") removed.push({ job, reason: check.reason });

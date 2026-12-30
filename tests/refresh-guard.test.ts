@@ -27,7 +27,7 @@ const states = async (w: Web, c: Company, listed: Parameters<typeof visit>[2]): 
 
 describe("a live job is not taken for a closed one", () => {
   it("by ordinary sentences with the same words", () => {
-    for (const line of ["Applications will be accepted until the position is filled.", "This role is filled with new challenges", "We are not hiring freelancers for this role", "Our old product is no longer available", "If the position is closed you will be told", "No positions found for this category", "This position is available now", "This position may be filled at any time", "Our last role was filled within a week", "Each opening is filled on merit", "See other jobs: QA Engineer (this position is closed)", "Tell us even if this role is closed", "This position is not open to candidates outside Pakistan.", "This role is not available for remote work.", "This position is not open to agencies.", "We are no longer accepting applications by email. Please use the form.", "We may keep your data for six months after the position has been filled.", "What happens after the position is filled?", "Trouble applying? It says this job is no longer accepting applications"]) expect(look(`<h1>React Developer</h1><p>${line}</p><p>Apply now</p>`), line).toBe("open");
+    for (const line of ["Applications will be accepted until the position is filled.", "This role is filled with new challenges", "We are not hiring freelancers for this role", "Our old product is no longer available", "If the position is closed you will be told", "No positions found for this category", "This position is available now", "This position may be filled at any time", "Our last role was filled within a week", "Each opening is filled on merit", "See other jobs: QA Engineer (this position is closed)", "Tell us even if this role is closed", "This position is not open to candidates outside Pakistan.", "This role is not available for remote work.", "This position is not open to agencies.", "We are no longer accepting applications by email. Please use the form.", "We may keep your data for six months after the position has been filled.", "What happens after the position is filled?", "We will let you know that the position has been filled", "The role is filled on a rolling basis.", "Trouble applying? It says this job is no longer accepting applications"]) expect(look(`<h1>React Developer</h1><p>${line}</p><p>Apply now</p>`), line).toBe("open");
   });
   it("but the plain statements still count", () => {
     for (const line of ["This position has been filled.", "Applications are closed", "This job is no longer available.", "We are no longer accepting applications", "We are not currently hiring.", "There are no open positions at the moment",
@@ -71,6 +71,9 @@ describe("a live job is not taken for a closed one", () => {
 });
 
 describe("a closed job does not stay", () => {
+  it("when a banner above the title says so, at least as a doubt", () => {
+    expect(look("<title>React Developer</title><p>This position has been filled.</p><h1>React Developer</h1><p>Lahore</p>")).toBe("unsure");
+  });
   it("when the title is missing from the visible text", () => expect(look('<meta property="og:title" content="React Developer"><p>This position has been filled.</p>')).toBe("gone"));
   it("when a 'not found' page answers as if all were fine", () => {
     expect(look("<title>Page not found</title><p>React Developer jobs elsewhere</p>")).toBe("unsure");
@@ -244,7 +247,7 @@ describe("visiting everyone", () => {
   });
   it("writes the list only when it may be saved, and never two jobs with one id", () => {
     const d = decide(before, {}, [], TODAY);
-    expect([Object.keys(filesFor(d, "r", false)), Object.keys(filesFor(d, "r", true)).length]).toEqual([[".refresh/report.md", ".refresh/decision.json"], 4]);
+    expect([Object.keys(filesFor(d, "r", false, [])), Object.keys(filesFor(d, "r", true, [])).length]).toEqual([[".refresh/report.md", ".refresh/decision.json"], 5]);
     expect(decide({ ...before, jobs: [before.jobs[0]!, before.jobs[0]!] }, {}, [], TODAY).stop.join()).toContain("share an id");
   });
   it("tells the owner what needs a look", () => {

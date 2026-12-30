@@ -7,7 +7,7 @@
 export interface Closed { sure: boolean; words: string }
 
 const JOB = String.raw`(?:job |vacant )?(?:position|role|job|vacancy|posting|opening|listing|post|requisition)s?(?: posting| listing| opening| advertisement| advert| ad)?`;
-const OVER = String.raw`(?:(?:now|already|been|currently|since|recently|successfully|officially) ){0,3}(?:closed|filled(?! with\b)|expired|unavailable|removed|taken down|archived|deactivated)`;
+const OVER = String.raw`(?:(?:now|already|been|currently|since|recently|successfully|officially) ){0,3}(?:closed|filled(?! (?:with|on an?)\b)|expired|unavailable|removed|taken down|archived|deactivated)`;
 const NOT_OPEN = String.raw`(?:(?:now|currently|unfortunately) ){0,2}(?:no longer|not)(?: currently)? (?:available|accepting|active|open|live|online|being advertised)`;
 const VERB = String.raw`(?:(?:is|are|has|have|was|were) )`;
 const OF = String.raw`(?: (?:for this [a-z]+|you are looking for|you.re looking for|you requested|you are trying to (?:view|apply for|access)|in question)){0,1}`;
@@ -23,7 +23,7 @@ const APPLICATIONS = /\bapplications? (?:is|are) (?:no longer|not) (?:currently 
 const NONE = /^\W*(?:sorry,? |unfortunately,? )?(?:(?:there are|there.re|we have|we currently have|we do not have|we don.t have|currently,? there are) )?(?:currently |presently )?(?:no|any) (?:current(?:ly)? |open |active |available |job |new |vacant )*(?:openings?|vacanc(?:y|ies)|positions?|jobs?|roles?)(?: (?:available|right now|found|currently|open|at present|at (?:the|this) (?:moment|time)|for now|yet))*\W*$|^\W*(?:we are|we.re) (?:currently )?not (?:currently )?hiring(?: (?:currently|at the moment|at this time|right now))*\W*$/i;
 
 /** "until the position is filled", "if this role is closed", "trouble applying? It says this job is closed": a condition right before the words. */
-const CONDITION = /\b(?:until|till|if|once|when|whenever|unless|before|after|even though|as soon as|in case|it says|message)\b[^,;:]{0,25}$/i;
+const CONDITION = /\b(?:until|till|if|once|when|whenever|unless|before|after|even though|as soon as|in case|it says|message|let you know|notify you|will inform you)\b[^,;:]{0,25}$/i;
 /** "Other jobs: QA Engineer (this position is closed)", "our last role was filled in a week". */
 const ABOUT_OTHERS = /\b(?:other|related|similar|last|previous|past|recent|each|every) (?:open )?(?:jobs?|positions?|openings?|roles?|vacancies)\b/i;
 /** "Not open to agencies", "no longer accepting applications by email": it is closed to someone or to one way, not over. */

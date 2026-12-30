@@ -7,6 +7,8 @@ import { z } from "zod";
 import { jobSchema, type Dataset } from "../../src/core/schema";
 import type { LastSeen } from "./decide";
 import { daysBetween } from "./job";
+import { boardOf } from "./systems";
+import type { Company } from "./types";
 import type { Visit } from "./visit";
 
 /** Older answers are not used: too much can have changed. */
@@ -26,12 +28,17 @@ export const helpSchema = z.object({ on: day, visits: z.array(z.object({ company
 export type Help = z.infer<typeof helpSchema>;
 
 /**
- * Companies with at least one job the last run could not confirm. Before the first run nothing is known, so then it is all of
- * them. The day of the last run comes from `lastSeen`, because the list itself is older while an update waits to be merged.
+ * Companies the second computer should look at: those with a job the last run could not confirm, and `blocked`, those the last
+ * run could not read at all. Without `blocked`, a company would be forgotten as soon as its last listed job closes. Before the
+ * first run nothing is known, so then it is every company with a job. Companies that share a board come together, because one
+ * alone does not show whose job it is. The day of the last run comes from `lastSeen`: the list is older while an update waits.
  */
-export const companiesToHelp = (list: Dataset, lastSeen: LastSeen): Set<string> => {
+export const companiesToHelp = (list: Dataset, lastSeen: LastSeen, blocked: readonly string[], companies: readonly Company[]): Set<string> => {
   const lastRun = Object.values(lastSeen).reduce((a, b) => (a > b ? a : b), list.checkedOn);
-  return new Set(list.jobs.filter((j) => (lastSeen[j.id] ?? "") < lastRun).map((j) => j.company));
+  const names = new Set([...blocked, ...list.jobs.filter((j) => (lastSeen[j.id] ?? "") < lastRun).map((j) => j.company)]);
+  const boards = (c: Company): string[] => c.careers.flatMap((address) => { const b = boardOf(address); return b ? [`${b.system} ${b.id.toLowerCase()}`] : []; });
+  const theirs = new Set(companies.filter((c) => names.has(c.name)).flatMap(boards));
+  return new Set([...names, ...companies.filter((c) => boards(c).some((b) => theirs.has(b))).map((c) => c.name)]);
 };
 
 export const toHelp = (visits: readonly Visit[], on: string): Help => ({
@@ -54,8 +61,14 @@ export const withHelp = (visits: readonly Visit[], help: Help | null, today: str
     }));
     // A company that crashed or timed out in the main run has no checks at all.
     if (v.checks.size === 0) for (const [id, other] of Object.entries(h.checks)) checks.set(id, { ...other, on: help.on });
-    return { company: v.company, read: v.read || h.read, checks, onBoards: new Set([...v.onBoards, ...h.onBoards]), ...(v.read ? { found: v.found } : { found: h.found, foundOn: help.on }) };
+    return { company: v.company, read: v.read || h.read, checks, onBoards: new Set([...v.onBoards, ...h.onBoards]), ...(v.read ? { found: v.found } : { found: h.found.filter((r) => r.kind !== "job" || r.job.closes === null || r.job.closes >= today), foundOn: help.on }) };
   });
+};
+
+/** The help file as text, or null when there is none. A broken file is reported and does not stop the run. */
+export const readHelp = (text: string | null): Help | null | "unusable" => {
+  if (text === null) return null;
+  try { return helpSchema.parse(JSON.parse(text)); } catch { return "unusable"; }
 };
 
 /** One sentence for the report about the second computer, or "" when all is well or it was never set up. */

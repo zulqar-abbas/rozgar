@@ -10,7 +10,8 @@ on:
     types: [labeled]
 permissions: {}
 concurrency:
-  group: refresh-${{ github.event_name }}
+  # One real run at a time, whether the timer or a person started it. Trials have a line of their own.
+  group: ${{ github.event_name == 'pull_request' && format('refresh-try-{0}', github.event.number) || 'refresh' }}
   cancel-in-progress: false
 
 jobs:
@@ -35,9 +36,12 @@ jobs:
           earlier=$(git ls-remote origin 'refs/heads/refresh/*')
           if [ -n "$earlier" ]; then
             git fetch --depth=1 origin '+refs/heads/refresh/*:refs/remotes/origin/refresh/*'
-            newest=$(git for-each-ref --sort=-committerdate --count=1 --format='%(refname)' refs/remotes/origin/refresh)
-            git show "$newest:data/last-seen.json" > "$RUNNER_TEMP/last-seen.json"
-            cp "$RUNNER_TEMP/last-seen.json" data/last-seen.json
+            for ref in $(git for-each-ref --sort=-committerdate --format='%(refname)' refs/remotes/origin/refresh); do
+              if git show "$ref:data/last-seen.json" > "$RUNNER_TEMP/last-seen.json"; then
+                cp "$RUNNER_TEMP/last-seen.json" data/last-seen.json
+                break
+              fi
+            done
           fi
       - name: Take the answers of the second computer for sites that block GitHub
         run: |
@@ -64,6 +68,7 @@ jobs:
             .refresh/decision.json
             data/jobs.source.json
             data/last-seen.json
+            data/blocked.json
       - name: Test the site with the new list
         run: |
           npm run release
@@ -96,15 +101,17 @@ jobs:
           BASE: ${{ github.event.repository.default_branch }}
         run: |
           day=$(TZ=Asia/Karachi date +%F)
-          branch="refresh/$day-$GITHUB_RUN_NUMBER"
+          # Every attempt has its own name, so "Re-run" on GitHub works after a failure.
+          branch="refresh/$day-$GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT"
           counts=$(jq -r '"\(.added | length) new, \(.removed | length) gone"' "$NEW/.refresh/decision.json")
           title="chore(data): refresh the job list, $day ($counts)"
 
-          cp "$NEW/data/jobs.source.json" "$NEW/data/last-seen.json" data/
+          cp "$NEW/data/jobs.source.json" "$NEW/data/last-seen.json" "$NEW/data/blocked.json" data/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git add data/jobs.source.json data/last-seen.json
+          git add data/jobs.source.json data/last-seen.json data/blocked.json
+          if git diff --cached --quiet; then echo "Nothing changed since the last update." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
           git commit -m "$title"
           git push origin "$branch"
 
@@ -115,5 +122,6 @@ jobs:
           fi
           echo "$url" >> "$GITHUB_STEP_SUMMARY"
 
-          gh pr list --state open --json number,headRefName --jq ".[] | select(.headRefName | startswith(\"refresh/\")) | select(.headRefName != \"$branch\") | .number" |
+          # Only the robot's own updates. Anyone can name a branch in their own copy "refresh/something".
+          gh pr list --state open --app github-actions --json number,headRefName,isCrossRepository --jq ".[] | select(.isCrossRepository == false) | select(.headRefName | startswith(\"refresh/\")) | select(.headRefName != \"$branch\") | .number" |
             while read -r old; do gh pr close "$old" --delete-branch --comment "Replaced by a newer check: $url"; done
