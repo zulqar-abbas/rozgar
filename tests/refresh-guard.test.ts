@@ -284,6 +284,11 @@ describe("on the internet", () => {
     await w.get("https://a.example/2"); await w.get("https://a.example/3");
     expect(pauses).toContain(4_000);
   });
+  it("asks once more for the rules of a site that is busy, instead of leaving it out", async () => {
+    let times = 0;
+    const w = liveWeb((url) => Promise.resolve(answer({ status: url.pathname === "/robots.txt" && (times += 1) === 1 ? 429 : 200 })), () => Promise.resolve());
+    expect([(await w.get("https://a.example/1")).status, times]).toEqual([200, 2]);
+  });
   it("pauses between two requests to one site, as long as the site asks for", async () => {
     const n = net({ "https://a.example/robots.txt": { body: "User-agent: *\nCrawl-delay: 4" } });
     await n.web.get("https://a.example/1"); await n.web.get("https://a.example/2");

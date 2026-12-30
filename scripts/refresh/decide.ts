@@ -53,7 +53,8 @@ export const decide = (before: Dataset, lastSeen: LastSeen, visits: readonly Vis
       const movedTo = check.state === "open" ? check.movedTo : undefined;
       if (movedTo !== undefined) moved.push({ job, from: job.url });
       if (check.state === "unsure") unconfirmed.push({ job, reason: check.reason, days });
-      seen[job.id] = check.state === "open" ? today : last;
+      const on = check.state === "open" ? check.on ?? today : last;
+      seen[job.id] = on > last ? on : last;
       kept.push(movedTo === undefined ? job : { ...job, url: movedTo });
     }
   }
@@ -67,7 +68,7 @@ export const decide = (before: Dataset, lastSeen: LastSeen, visits: readonly Vis
     const url = r.kind === "job" ? r.job.url : r.url, key = jobKey(url);
     if (have.has(key) || asked.has(key)) continue;
     const shared = (owners.get(key)?.size ?? 0) > 1;
-    if (r.kind === "job" && !shared && !ids.has(r.job.id)) { added.push(r.job); have.add(key); ids.add(r.job.id); seen[r.job.id] = today; }
+    if (r.kind === "job" && !shared && !ids.has(r.job.id)) { added.push(r.job); have.add(key); ids.add(r.job.id); seen[r.job.id] = v.foundOn ?? today; }
     else if (r.kind === "ask" || shared) { asked.add(key); questions.push({ company: v.company, title: r.kind === "job" ? r.job.title : r.title, url, why: shared ? `${[...owners.get(key) ?? []].join(" and ")} use the same jobs page` : r.kind === "ask" ? r.why : "" }); }
   }
 

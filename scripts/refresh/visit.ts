@@ -13,10 +13,11 @@ export interface Visit {
   company: string;
   /** False when nothing of this company could be read, which says nothing about its jobs. */
   read: boolean;
-  /** One entry for every job listed today, by job id. `movedTo` is set when the same job now has another address. */
-  checks: Map<string, Check & { movedTo?: string }>;
-  /** Jobs that are not on the list yet. */
+  /** One entry for every job listed today, by job id. `movedTo` is set when the same job now has another address; `on` when it was seen on an earlier day, see `help.ts`. */
+  checks: Map<string, Check & { movedTo?: string | undefined; on?: string }>;
+  /** Jobs that are not on the list yet. `foundOn` is set when they were seen on an earlier day. */
   found: Reading[];
+  foundOn?: string;
   /** Every job on its boards, by `jobKey`, listed or not. Shows when two companies share one board. */
   onBoards: ReadonlySet<string>;
 }

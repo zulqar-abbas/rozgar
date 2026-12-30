@@ -15,12 +15,13 @@ const MAX_LENGTH = 60_000;
 const section = (title: string, intro: string, lines: readonly string[], most: number, open = false): string => lines.length === 0 ? "" :
   `<details${open ? " open" : ""}><summary><b>${title}</b> (${lines.length})</summary>\n\n${intro ? `${intro}\n\n` : ""}${lines.slice(0, most).map((l) => `- ${l}`).join("\n")}${lines.length > most ? `\n- and ${lines.length - most} more` : ""}\n\n</details>\n`;
 
-/** The summary the owner reads before merging. Plain words first, details folded. */
-export const report = (d: Decision, before: number, visited: number): string => {
+/** The summary the owner reads before merging. Plain words first, details folded. `note` is one sentence that needs attention. */
+export const report = (d: Decision, before: number, visited: number, note = ""): string => {
   const reasons = groupBy(d.removed, (r) => r.reason.replace(/\d{4}-\d\d-\d\d|\d+ days?/g, "…").replace(/: .*/, ""));
   const body = [
     d.stop.length > 0 ? `## Stopped: nothing was changed\n\n${d.stop.map((s) => `- ${s}`).join("\n")}\n\nThis usually means a fault in the check, not in the jobs.\n` : "",
     `**${count(d.dataset.jobs.length, "job")} on the list**, ${before.toLocaleString("en")} before. ${count(d.added.length, "job")} added, ${d.removed.length} removed. ${count(visited, "company", "companies")} checked on ${d.dataset.checkedOn}.\n`,
+    note ? `**Please look:** ${plain(note)}\n` : "",
     d.emptied.length > 0 ? `**Please look:** these companies lost all their jobs at once, which can mean their site moved: ${d.emptied.map(plain).join(", ")}.\n` : "",
     section("Added", "", d.added.toSorted((a, b) => a.company.localeCompare(b.company)).map((j) => `${jobLine(j)} ${link(j.url)}`), CHANGES, true),
     section("Removed", [...reasons].toSorted((a, b) => b[1].length - a[1].length).map(([why, list]) => `${list.length}: ${plain(why)}`).join("  \n"), d.removed.map((r) => `${jobLine(r.job)}: ${plain(r.reason)} ${link(r.job.url)}`), CHANGES),

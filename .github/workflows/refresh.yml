@@ -39,6 +39,13 @@ jobs:
             git show "$newest:data/last-seen.json" > "$RUNNER_TEMP/last-seen.json"
             cp "$RUNNER_TEMP/last-seen.json" data/last-seen.json
           fi
+      - name: Take the answers of the second computer for sites that block GitHub
+        run: |
+          mkdir -p .refresh
+          if [ -n "$(git ls-remote origin refs/heads/refresh-help)" ]; then
+            git fetch --depth=1 origin refs/heads/refresh-help
+            git show FETCH_HEAD:help.json > .refresh/help.json
+          fi
       - name: Check every job and look for new ones
         run: npm run refresh -- --write
       - name: Show the report

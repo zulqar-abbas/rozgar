@@ -127,7 +127,8 @@ export const liveWeb = (send: typeof ask = ask, rest: (ms: number) => Promise<vo
       let at = new URL("/robots.txt", url);
       try {
         for (let hop = 0; hop <= MAX_REDIRECTS; hop += 1) {
-          const answer = await inTurn(at, undefined, 0);
+          let answer = await inTurn(at, undefined, 0);
+          if (answer.status === 429) { tired.add(at.host); await rest(TIRED_REST_MS); answer = await inTurn(at, undefined, 0); }
           if (answer.status >= 300 && answer.status < 400 && answer.location) { at = new URL(answer.location, at); continue; }
           // No rules file means no rules. A failing server means we cannot know, so we stay out this time.
           if (answer.status >= 500 || answer.status === 429) return "unreachable";

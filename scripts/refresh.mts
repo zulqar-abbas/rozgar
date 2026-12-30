@@ -10,6 +10,7 @@ import { z } from "zod";
 import { datasetSchema, todayInPakistan } from "../src/core/schema";
 import { decide, options } from "./refresh/decide";
 import { filesFor } from "./refresh/files";
+import { helpNote, helpSchema, withHelp, type Help } from "./refresh/help";
 import { report } from "./refresh/report";
 import { companiesToVisit, visitAll } from "./refresh/run";
 import { companySchema } from "./refresh/types";
@@ -31,10 +32,16 @@ const visits = await visitAll(liveWeb(), companies, before, {
   onDone: (done, of) => { if (done % 100 === 0) console.log(`${done} of ${of} companies, ${seconds()} s`); },
   onTrouble: (company, error) => console.error(`${company}: ${error instanceof Error ? error.message : String(error)}`),
 });
-const decision = decide(before, lastSeen, visits, today, left);
+/** Answers of a second computer for sites that block this one. A broken file is reported, and does not stop the run. */
+const help = ((): Help | null | "unusable" => {
+  if (!existsSync(".refresh/help.json")) return null;
+  try { return helpSchema.parse(JSON.parse(readFileSync(".refresh/help.json", "utf8"))); }
+  catch (error) { console.error(`.refresh/help.json is not usable: ${error instanceof Error ? error.message.slice(0, 300) : String(error)}`); return "unusable"; }
+})();
+const decision = decide(before, lastSeen, withHelp(visits, help === "unusable" ? null : help, today), today, left);
 
 mkdirSync(".refresh", { recursive: true });
-const files = filesFor(decision, report(decision, before.jobs.length, companies.length), save(decision));
+const files = filesFor(decision, report(decision, before.jobs.length, companies.length, helpNote(help, today)), save(decision));
 for (const [path, text] of Object.entries(files)) writeFileSync(path, text);
 console.log(`${before.jobs.length} jobs before, ${decision.dataset.jobs.length} now: ${decision.added.length} added, ${decision.removed.length} removed, ${decision.unconfirmed.length} not confirmed, ${decision.questions.length} for a person. ${seconds()} s. Wrote ${Object.keys(files).join(", ")}`);
 if (decision.stop.length > 0) console.error(`Stopped, the list was not saved:\n- ${decision.stop.join("\n- ")}`);

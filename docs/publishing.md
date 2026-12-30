@@ -28,3 +28,8 @@ On GitHub this runs by itself every Monday and Thursday (`.github/workflows/refr
 - To run it now: Actions, Refresh, Run workflow
 - If a run looks wrong it stops, changes nothing, and GitHub emails you
 - GitHub switches the timer off after 60 days without activity in the repository
+
+Some hosting companies block GitHub's servers, so the robot cannot see about one in ten of the jobs. A Mac can look at those sites the evening before: `scripts/mac/install.sh`. It leaves its answers on the branch `refresh-help` and changes nothing else.
+- It works in its own copy of the project under `~/Library/Application Support`, not in the folder you work in
+- The report says so when that Mac has not looked for 6 days. A job that nobody could see for 14 days leaves the list
+- `scripts/mac/install.sh uninstall` removes it again
