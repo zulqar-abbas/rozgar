@@ -19,6 +19,7 @@
     "dev": "npm run data && vite",
     "build": "npm run data && tsc --noEmit && vite build && tsx scripts/prerender.ts",
     "release": "export SITE_URL=${SITE_URL:-https://rozgar.zulqarnainabbas.dev} && tsx scripts/release-check.mts before && npm run build && tsx scripts/release-check.mts after",
+    "refresh": "tsx scripts/refresh.mts",
     "share-image": "tsx scripts/share-image.mts",
     "preview": "wrangler pages dev dist --port 8788",
     "typecheck": "tsc --noEmit",

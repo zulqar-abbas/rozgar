@@ -17,3 +17,14 @@ Settings worth making:
 
 ## Keeping it fresh
 The site hides a job once its closing date passes. The ready-made files (`/api/*.json`, `/jobs/*`, the sitemap, `llms.txt`) only change when you build and publish again, so do that weekly at the least.
+
+`npm run refresh` checks every job at its company's own site and looks for new ones. It takes a while, because it asks each site one thing at a time and obeys its robots.txt.
+- It only looks, and writes what it found to `.refresh/report.md`. Read that first
+- `npm run refresh -- --write` also saves the new list. It refuses when the result looks wrong, for example when more than 15% of the jobs would go at once
+- A company that does not want to be listed goes into `data/removed.json`. It is never visited again
+
+On GitHub this runs by itself every Monday and Thursday (`.github/workflows/refresh.yml`). It tests the site with the new list and opens one pull request with a report. Nothing changes until you merge it, and a newer one replaces it.
+- Turn on Settings, Actions, General, "Allow GitHub Actions to create and approve pull requests", or it can only leave a branch
+- To run it now: Actions, Refresh, Run workflow
+- If a run looks wrong it stops, changes nothing, and GitHub emails you
+- GitHub switches the timer off after 60 days without activity in the repository
