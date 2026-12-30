@@ -1,0 +1,15 @@
+name: Add a job
+description: A tech job in Pakistan that is on the company's own site
+labels: [job]
+body:
+  - type: input
+    id: link
+    attributes: { label: "Link to the job", description: "On the company's own site or careers page, not a job portal" }
+    validations: { required: true }
+  - type: input
+    id: who
+    attributes: { label: "Title and company" }
+    validations: { required: true }
+  - type: textarea
+    id: more
+    attributes: { label: "Anything else?", description: "Please leave out personal emails and phone numbers" }

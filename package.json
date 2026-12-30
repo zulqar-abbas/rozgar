@@ -1,0 +1,52 @@
+{
+  "name": "rozgar",
+  "private": true,
+  "license": "MIT",
+  "version": "1.0.0",
+  "description": "Tech jobs in Pakistan that are on the company's own site, with search, CV matching in the browser and an MCP server.",
+  "homepage": "https://rozgar.zulqarnainabbas.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zulqar-abbas/rozgar.git"
+  },
+  "bugs": "https://github.com/zulqar-abbas/rozgar/issues",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "data": "tsx scripts/build-data.ts",
+    "dev": "npm run data && vite",
+    "build": "npm run data && tsc --noEmit && vite build && tsx scripts/prerender.ts",
+    "release": "export SITE_URL=${SITE_URL:-https://rozgar.zulqarnainabbas.dev} && tsx scripts/release-check.mts before && npm run build && tsx scripts/release-check.mts after",
+    "share-image": "tsx scripts/share-image.mts",
+    "preview": "wrangler pages dev dist --port 8788",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/host-grotesk": "^6.0.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "lucide-react": "^1.96.0",
+    "mammoth": "^1.13.1",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@cloudflare/workers-types": "^5.20261227.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.172.1"
+  }
+}

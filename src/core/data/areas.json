@@ -1,0 +1,330 @@
+{
+ "Lahore": [
+  {
+   "name": "DHA",
+   "pattern": "\\bdha\\b|defence housing|\\bdefence\\b"
+  },
+  {
+   "name": "Gulberg",
+   "pattern": "gulber[g]?\\b|liberty market|mm alam|m\\.m\\.? ?alam|main (blvd|boulevard),? gulberg|siddiq trade|firdous m"
+  },
+  {
+   "name": "Johar Town",
+   "pattern": "j[ou]har town"
+  },
+  {
+   "name": "Model Town",
+   "pattern": "model town"
+  },
+  {
+   "name": "Garden Town",
+   "pattern": "garden town|barkat market"
+  },
+  {
+   "name": "Faisal Town",
+   "pattern": "faisal town"
+  },
+  {
+   "name": "Wapda Town",
+   "pattern": "wapda town"
+  },
+  {
+   "name": "Valencia Town",
+   "pattern": "valenc"
+  },
+  {
+   "name": "Township",
+   "pattern": "\\btownship\\b"
+  },
+  {
+   "name": "Bahria Town",
+   "pattern": "bahria"
+  },
+  {
+   "name": "Allama Iqbal Town",
+   "pattern": "(allama )?iqbal town"
+  },
+  {
+   "name": "Shadman",
+   "pattern": "shadman"
+  },
+  {
+   "name": "Jail Road",
+   "pattern": "jail road"
+  },
+  {
+   "name": "Arfa Tower / Ferozepur Road",
+   "pattern": "arfa|feroz\\w* ?(pur|pore|pura)? ?r"
+  },
+  {
+   "name": "Canal Road",
+   "pattern": "canal"
+  },
+  {
+   "name": "Thokar Niaz Baig",
+   "pattern": "thokar"
+  },
+  {
+   "name": "Multan Road",
+   "pattern": "multan road"
+  },
+  {
+   "name": "Raiwind Road",
+   "pattern": "raiwind"
+  },
+  {
+   "name": "Askari",
+   "pattern": "askari"
+  },
+  {
+   "name": "Cantt",
+   "pattern": "\\bcantt?\\b|cantonment|cavalry"
+  },
+  {
+   "name": "Barki Road",
+   "pattern": "bar?ki|bedian|paragon"
+  },
+  {
+   "name": "PIA Society",
+   "pattern": "\\bpia (housing|employees|main|society|road)|pia main"
+  },
+  {
+   "name": "PCSIR Society",
+   "pattern": "pcsir"
+  },
+  {
+   "name": "Mall Road / Davis Road",
+   "pattern": "davis r|mall road|egerton|the mall\\b"
+  },
+  {
+   "name": "Shah Jamal",
+   "pattern": "shah ?jamal"
+  },
+  {
+   "name": "Zaman Park",
+   "pattern": "zaman park"
+  },
+  {
+   "name": "EME Society",
+   "pattern": "\\beme\\b|dha eme"
+  },
+  {
+   "name": "Nespak Society",
+   "pattern": "nespak"
+  },
+  {
+   "name": "Lake City",
+   "pattern": "lake city"
+  },
+  {
+   "name": "State Life Society",
+   "pattern": "state life"
+  },
+  {
+   "name": "Samanabad",
+   "pattern": "samanabad"
+  },
+  {
+   "name": "Sabzazar",
+   "pattern": "sabzazar"
+  },
+  {
+   "name": "Walton Road",
+   "pattern": "walton"
+  },
+  {
+   "name": "Ghazi Road",
+   "pattern": "ghazi r"
+  },
+  {
+   "name": "Khayaban-e-Amin",
+   "pattern": "khayaban.?e.?amin"
+  },
+  {
+   "name": "Abdalian Society",
+   "pattern": "abdalian"
+  },
+  {
+   "name": "Pak Arab Society",
+   "pattern": "pak arab"
+  },
+  {
+   "name": "Green Town",
+   "pattern": "green town"
+  },
+  {
+   "name": "Revenue Society",
+   "pattern": "revenue (employee|society|housing|co)"
+  },
+  {
+   "name": "Izmir Town",
+   "pattern": "izmir"
+  },
+  {
+   "name": "Garhi Shahu",
+   "pattern": "garhi shah"
+  }
+ ],
+ "Karachi": [
+  {
+   "name": "Shahrah-e-Faisal",
+   "pattern": "shah?r?ah?.?e.?faisal|shar[ae]?.?e?.?faisal|faisal shaheed"
+  },
+  {
+   "name": "DHA",
+   "pattern": "\\bdha\\b|\\bd\\.h\\.a|defence|khayaban"
+  },
+  {
+   "name": "Clifton",
+   "pattern": "clifton"
+  },
+  {
+   "name": "PECHS",
+   "pattern": "p\\.?e\\.?c\\.?h\\.?s"
+  },
+  {
+   "name": "Gulshan-e-Iqbal",
+   "pattern": "gulshan"
+  },
+  {
+   "name": "Gulistan-e-Johar",
+   "pattern": "gulistan.?e.?j[ou]har|johar"
+  },
+  {
+   "name": "Tariq Road",
+   "pattern": "tariq road"
+  },
+  {
+   "name": "Bahadurabad",
+   "pattern": "bahadurabad"
+  },
+  {
+   "name": "KCHS / Shaheed-e-Millat",
+   "pattern": "k\\.?c\\.?h\\.?s|shaheed.?e.?mil"
+  },
+  {
+   "name": "SMCHS",
+   "pattern": "s\\.?m\\.?c\\.?h\\.?s"
+  },
+  {
+   "name": "Korangi",
+   "pattern": "korangi"
+  },
+  {
+   "name": "SITE Area",
+   "pattern": "s\\.i\\.t\\.e|\\bsite (area|town|industrial|phase|limited)|sindh industrial"
+  },
+  {
+   "name": "Saddar",
+   "pattern": "saddar"
+  },
+  {
+   "name": "I.I. Chundrigar Road",
+   "pattern": "chundrigar"
+  },
+  {
+   "name": "North Nazimabad",
+   "pattern": "north nazimabad"
+  },
+  {
+   "name": "Nazimabad",
+   "pattern": "nazimabad"
+  },
+  {
+   "name": "F.B. Area",
+   "pattern": "f\\.? ?b\\.? area|federal b"
+  },
+  {
+   "name": "North Karachi",
+   "pattern": "north karachi"
+  },
+  {
+   "name": "Malir",
+   "pattern": "malir"
+  },
+  {
+   "name": "Bahria Town",
+   "pattern": "bahria"
+  },
+  {
+   "name": "University Road",
+   "pattern": "university road"
+  }
+ ],
+ "Islamabad": [
+  {
+   "name": "Blue Area",
+   "pattern": "blue area|jinnah avenue"
+  },
+  {
+   "name": "NSTP / H-12",
+   "pattern": "\\bnstp\\b|\\bnust\\b|h-?12\\b"
+  },
+  {
+   "name": "DHA",
+   "pattern": "\\bdha\\b|defence"
+  },
+  {
+   "name": "Bahria Town",
+   "pattern": "bahria"
+  },
+  {
+   "name": "Gulberg Greens",
+   "pattern": "gulberg"
+  },
+  {
+   "name": "PWD",
+   "pattern": "\\bpwd\\b"
+  },
+  {
+   "name": "Bani Gala",
+   "pattern": "bani ?gala"
+  },
+  {
+   "name": "Korang Town",
+   "pattern": "korang town"
+  },
+  {
+   "name": "Media Town",
+   "pattern": "media town"
+  },
+  {
+   "name": "Soan Garden",
+   "pattern": "soan"
+  }
+ ],
+ "Rawalpindi": [
+  {
+   "name": "Bahria Town",
+   "pattern": "bahria"
+  },
+  {
+   "name": "Saddar",
+   "pattern": "saddar"
+  },
+  {
+   "name": "Satellite Town",
+   "pattern": "satellite town|commercial market"
+  },
+  {
+   "name": "Chaklala",
+   "pattern": "chaklala"
+  },
+  {
+   "name": "Murree Road",
+   "pattern": "murree road|shamsabad"
+  },
+  {
+   "name": "DHA",
+   "pattern": "\\bdha\\b|defence"
+  },
+  {
+   "name": "Gulraiz",
+   "pattern": "gulraiz"
+  },
+  {
+   "name": "PWD",
+   "pattern": "\\bpwd\\b"
+  }
+ ]
+}

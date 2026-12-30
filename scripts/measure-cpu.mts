@@ -1,0 +1,15 @@
+import { readFileSync } from "node:fs";
+const P = process.cwd();
+const { createSearch } = await import(`${P}/src/core/search.ts`);
+const { NO_FILTERS, countOptions } = await import(`${P}/src/core/filters.ts`);
+const { rankJobs } = await import(`${P}/src/core/match.ts`);
+const t = (n: string, f: () => unknown, runs = 1): void => { const c = process.cpuUsage(); for (let i = 0; i < runs; i++) f(); const u = process.cpuUsage(c); console.log(n.padEnd(34), ((u.user + u.system) / 1000 / runs).toFixed(1), "ms CPU"); };
+const raw = readFileSync(`${P}/public/data/jobs.json`, "utf8");
+let d: any; let s: any;
+t("parse file", () => { d = JSON.parse(raw); });
+t("build index", () => { s = createSearch(d.jobs); });
+t("search, first", () => s.run({ ...NO_FILTERS, q: "node lahore" }, "2026-12-30"));
+t("search", () => s.run({ ...NO_FILTERS, q: "senior node developer", cities: ["Lahore"] }, "2026-12-30"), 20);
+t("no text, sorted", () => s.run(NO_FILTERS, "2026-12-30"), 20);
+t("count one filter", () => countOptions(d.jobs, NO_FILTERS, "skills", "2026-12-30"), 20);
+t("match a person", () => rankJobs(d.jobs, { skills: ["Node.js", "React", "AWS"], fields: ["Full-stack"], years: 5, city: "Lahore", area: null }), 20);

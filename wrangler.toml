@@ -1,0 +1,5 @@
+# rozgar.pages.dev belongs to someone else, so the project has its own name. Visitors only see rozgar.zulqarnainabbas.dev.
+name = "rozgar-pk"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]

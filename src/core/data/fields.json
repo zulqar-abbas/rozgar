@@ -1,0 +1,117 @@
+[
+ {
+  "name": "AI / Machine Learning",
+  "pattern": "\\bAI\\b|\\bML\\b|\\bLLM|\\bNLP\\b|[Mm]achine [Ll]earning|[Aa]rtificial|[Aa]gentic|[Pp]rompt|[Cc]omputer [Vv]ision|[Gg]en ?AI|[Dd]eep [Ll]earning",
+  "flags": ""
+ },
+ {
+  "name": "Data & Analytics",
+  "pattern": "\\bdata\\b(?! entry)|business intelligence|\\bbi\\b|power bi|analytics|\\betl\\b|database|\\bdba\\b|tableau",
+  "flags": "i"
+ },
+ {
+  "name": "QA / Testing",
+  "pattern": "\\bs?qa\\b|\\bsdet\\b|quality assurance|test(er|ing)? (engineer|automation|lead|analyst)|\\btester\\b|automation test|software quality",
+  "flags": "i"
+ },
+ {
+  "name": "Full-stack",
+  "pattern": "full[- ]?stack|\\bmern\\b|\\bmean\\b|\\bmevn\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Mobile",
+  "pattern": "\\bmobile\\b(?!.*sales)|android|\\bios\\b|flutter|react native|\\bapp developer",
+  "flags": "i"
+ },
+ {
+  "name": "Game / 3D",
+  "pattern": "\\bgam(e|ing)\\b|unity|unreal|\\b3d\\b|level design|\\bvfx\\b|animator|animation",
+  "flags": "i"
+ },
+ {
+  "name": "Cybersecurity",
+  "pattern": "security|\\bsoc\\b|penetration|red team|threat intel|secops|infosec|\\bgrc\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Backend",
+  "pattern": "back[- ]?end|node|python|django|laravel|\\bphp\\b|\\bjava\\b|spring|\\.net|golang|ruby|rails|\\bapi\\b|nestjs",
+  "flags": "i"
+ },
+ {
+  "name": "Frontend",
+  "pattern": "front[- ]?end|react(?! native)|angular|vue|next\\.?js",
+  "flags": "i"
+ },
+ {
+  "name": "DevOps / Cloud",
+  "pattern": "dev\\w{0,5}ops|\\bcloud\\b|\\bsre\\b|site reliability|platform engineer|kubernetes|infrastructure|\\baws\\b|azure",
+  "flags": "i"
+ },
+ {
+  "name": "ERP / CRM / Low-code",
+  "pattern": "\\berp\\b|odoo|\\bd365\\b|functional (consultant|analyst)|implementation consultant|atlassian|\\bitsm\\b|\\bsap\\b|dynamics|salesforce|\\bcrm\\b|servicenow|netsuite|zoho|oracle|power ?(apps|platform)|sharepoint|gohighlevel|\\bghl\\b|business central",
+  "flags": "i"
+ },
+ {
+  "name": "Design & Creative",
+  "pattern": "design|\\bui\\b|\\bux\\b|graphic|artist|video|creative|illustrat|editor|photograph|motion",
+  "flags": "i"
+ },
+ {
+  "name": "Web / WordPress / Shopify",
+  "pattern": "wordpress|shopify|web ?(developer|engineer|site)|magento|webflow|e-?commerce developer",
+  "flags": "i"
+ },
+ {
+  "name": "Sales & Business Development",
+  "pattern": "sales|\\bbd (executive|intern|manager|associate|officer)|client acquisition|business develop|\\bbd[ermo]\\b|\\bbda\\b|\\bsdr\\b|account (executive|manager)|\\bcloser\\b|bidd|upwork|lead gen|telemarket|appointment setter|partnership|pre-?sales|\\bbusiness executive|cold call|growth",
+  "flags": "i"
+ },
+ {
+  "name": "Marketing & Content",
+  "pattern": "marketing|marketer\\b|market research|\\bseo\\b|\\baso\\b|\\bcro\\b|\\bgeo\\b|advertis|user acquisition|demand gen|campaign|content|social media|copywrit|writer|\\bppc\\b|\\bads\\b|media buyer|brand|public relations|outreach|amazon|influencer|communications",
+  "flags": "i"
+ },
+ {
+  "name": "Product / Project",
+  "pattern": "business (system )?analyst|\\bproduct\\b(?=.*(intern|head|expert|excellence|experience|strategy))|head of product|product (owner|manager|lead|analyst)|project|program(me)? (manager|director)|scrum|delivery|business analyst|\\bpmo\\b|\\bpmp\\b|agile",
+  "flags": "i"
+ },
+ {
+  "name": "Software Engineering",
+  "pattern": "software|developer|programmer|engineer(ing)? (manager|lead)|\\bsde\\b|tech(nical)? (team )?lead|solutions? consultant|architect|embedded|firmware|\\bcto\\b|\\bc\\+\\+|member of technical staff|technical member|solutions? engineer|application engineer|blockchain|robotics",
+  "flags": "i"
+ },
+ {
+  "name": "IT Support / Networking",
+  "pattern": "network|system(s)? (admin|engineer|support)|\\bit (support|officer|manager|executive|admin|engineer|help)|help ?desk|service desk|\\bit (specialist|intern|analyst)|\\bf5\\b|microsoft 365|\\bms 365|migration expert|technical support|support engineer|desktop support|\\bnoc\\b|hardware|telecom",
+  "flags": "i"
+ },
+ {
+  "name": "HR & Recruitment",
+  "pattern": "\\bhr\\b|human resource|recruit|talent|learning (&|and) development|l&d|training|people (ops|operations|partner|&)|\\bhrbp\\b|payroll",
+  "flags": "i"
+ },
+ {
+  "name": "Finance & Accounts",
+  "pattern": "financ|account|\\brisk\\b|pricing|insurance verif|credentialing|\\br2r\\b|\\bo2c\\b|investment|collection|audit|bookkeep|\\btax\\b|billing|collections|revenue cycle|\\brcm\\b|procurement|treasury|\\bacca\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Customer Support",
+  "pattern": "customer|call cent|\\bcsr\\b|support|onboarding|client (experience|success|service|relation)|chat agent|success manager|dispatch",
+  "flags": "i"
+ },
+ {
+  "name": "Admin & Operations",
+  "pattern": "admin|operation|office|assistant|receptionist|coordinator|logistic|facilit|supply|data entry|legal|compliance|virtual assistant|driver|security guard|supervisor|warehouse|quality|store in|cashier|sourcing|vendor|branch manager|business manager|demand planning",
+  "flags": "i"
+ },
+ {
+  "name": "Engineering (non-software)",
+  "pattern": "engineer|technician|electrical|mechanical|civil|estimator|construction|quantity surveyor|modeler|draft",
+  "flags": "i"
+ }
+]

@@ -1,0 +1,712 @@
+[
+ {
+  "name": "Node.js",
+  "pattern": "\\bnode(\\.?js)?\\b(?! ?(pool|group))",
+  "flags": "i"
+ },
+ {
+  "name": "Express",
+  "pattern": "\\bexpress(\\.js|js)\\b|node.{0,20}\\bexpress\\b",
+  "flags": "i"
+ },
+ {
+  "name": "NestJS",
+  "pattern": "\\bnest\\.?js\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Next.js",
+  "pattern": "\\bnext\\.?js\\b",
+  "flags": "i"
+ },
+ {
+  "name": "React",
+  "pattern": "\\breact(\\.?js)?\\b(?![- ]?native)(?! (to|quickly|appropriately|promptly))",
+  "flags": "i"
+ },
+ {
+  "name": "React Native",
+  "pattern": "\\breact[- ]native\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Angular",
+  "pattern": "\\bangular(js|\\.js)?\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Vue.js",
+  "pattern": "\\bvue(\\.?js)?\\b|\\bnuxt",
+  "flags": "i"
+ },
+ {
+  "name": "JavaScript",
+  "pattern": "\\bjava ?script\\b",
+  "flags": "i"
+ },
+ {
+  "name": "TypeScript",
+  "pattern": "\\btypescript\\b",
+  "flags": "i"
+ },
+ {
+  "name": "HTML/CSS",
+  "pattern": "\\bhtml5?\\b|\\bcss3?\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Tailwind",
+  "pattern": "\\btailwind",
+  "flags": "i"
+ },
+ {
+  "name": "Svelte",
+  "pattern": "\\bsvelte",
+  "flags": "i"
+ },
+ {
+  "name": "PHP",
+  "pattern": "\\bphp\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Laravel",
+  "pattern": "\\blaravel\\b",
+  "flags": "i"
+ },
+ {
+  "name": "CodeIgniter",
+  "pattern": "\\bcode ?igniter\\b",
+  "flags": "i"
+ },
+ {
+  "name": "WordPress",
+  "pattern": "\\bword ?press\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Shopify",
+  "pattern": "\\bshopify\\b",
+  "flags": "i"
+ },
+ {
+  "name": "WooCommerce",
+  "pattern": "\\bwoo ?commerce\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Magento",
+  "pattern": "\\bmagento\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Webflow",
+  "pattern": "\\bwebflow\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Python",
+  "pattern": "\\bpython\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Django",
+  "pattern": "\\bdjango\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Flask",
+  "pattern": "\\bflask\\b",
+  "flags": "i"
+ },
+ {
+  "name": "FastAPI",
+  "pattern": "\\bfast ?api\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Java",
+  "pattern": "\\bjava\\b(?! ?script)",
+  "flags": "i"
+ },
+ {
+  "name": "Spring",
+  "pattern": "\\bspring(\\s?boot| framework| mvc)\\b",
+  "flags": "i"
+ },
+ {
+  "name": ".NET",
+  "pattern": "\\.net\\b|\\bdotnet\\b|\\basp\\.?net\\b",
+  "flags": "i"
+ },
+ {
+  "name": "C#",
+  "pattern": "\\bc ?#",
+  "flags": "i"
+ },
+ {
+  "name": "C++",
+  "pattern": "\\bc\\+\\+",
+  "flags": "i"
+ },
+ {
+  "name": "Go",
+  "pattern": "\\bGolang\\b|\\bgolang\\b|\\bGo (developer|engineer|lang)|[,/(] ?Go ?[,/)]",
+  "flags": ""
+ },
+ {
+  "name": "Rust",
+  "pattern": "\\bRust\\b",
+  "flags": ""
+ },
+ {
+  "name": "Ruby",
+  "pattern": "\\bruby\\b|\\brails\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Scala",
+  "pattern": "\\bScala\\b",
+  "flags": ""
+ },
+ {
+  "name": "Elixir",
+  "pattern": "\\belixir\\b",
+  "flags": "i"
+ },
+ {
+  "name": "GraphQL",
+  "pattern": "\\bgraphql\\b",
+  "flags": "i"
+ },
+ {
+  "name": "REST APIs",
+  "pattern": "\\brest(ful)?[- ]?(api|service|web)|\\bapi (integration|development)",
+  "flags": "i"
+ },
+ {
+  "name": "Microservices",
+  "pattern": "\\bmicro-?services?\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Android",
+  "pattern": "\\bandroid\\b",
+  "flags": "i"
+ },
+ {
+  "name": "iOS",
+  "pattern": "\\biOS\\b|\\bIOS\\b",
+  "flags": ""
+ },
+ {
+  "name": "Swift",
+  "pattern": "\\bSwift(UI)?\\b",
+  "flags": ""
+ },
+ {
+  "name": "Kotlin",
+  "pattern": "\\bkotlin\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Flutter",
+  "pattern": "\\bflutter\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Unity",
+  "pattern": "\\bUnity( ?3D|3d)?\\b(?! (Catalog|Films))",
+  "flags": ""
+ },
+ {
+  "name": "Unreal Engine",
+  "pattern": "\\bunreal\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Blender",
+  "pattern": "\\bBlender\\b",
+  "flags": ""
+ },
+ {
+  "name": "SQL",
+  "pattern": "\\bsql\\b",
+  "flags": "i"
+ },
+ {
+  "name": "PostgreSQL",
+  "pattern": "\\bpostgres(ql)?\\b",
+  "flags": "i"
+ },
+ {
+  "name": "MySQL",
+  "pattern": "\\bmysql\\b",
+  "flags": "i"
+ },
+ {
+  "name": "SQL Server",
+  "pattern": "\\b(ms ?sql|sql server|t-sql|ssrs|ssis)\\b",
+  "flags": "i"
+ },
+ {
+  "name": "MongoDB",
+  "pattern": "\\bmongo(db)?\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Redis",
+  "pattern": "\\bredis\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Oracle",
+  "pattern": "\\boracle\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Firebase",
+  "pattern": "\\bfirebase\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Supabase",
+  "pattern": "\\bsupabase\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Elasticsearch",
+  "pattern": "\\belastic ?search\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Snowflake",
+  "pattern": "\\bSnowflake\\b(?! [Ss]chema)",
+  "flags": ""
+ },
+ {
+  "name": "Databricks",
+  "pattern": "\\bdatabricks\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Spark",
+  "pattern": "\\b(apache |py)spark\\b|=\\bSpark\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Kafka",
+  "pattern": "\\bkafka\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Airflow",
+  "pattern": "\\bairflow\\b",
+  "flags": "i"
+ },
+ {
+  "name": "dbt",
+  "pattern": "\\bdbt\\b",
+  "flags": ""
+ },
+ {
+  "name": "Power BI",
+  "pattern": "\\bpower ?bi\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Tableau",
+  "pattern": "\\btableau\\b",
+  "flags": "i"
+ },
+ {
+  "name": "ETL",
+  "pattern": "\\bETL\\b|\\bELT\\b",
+  "flags": ""
+ },
+ {
+  "name": "Excel",
+  "pattern": "\\b(ms|microsoft|advanced) excel\\b|=\\bExcel\\b",
+  "flags": "i"
+ },
+ {
+  "name": "AWS",
+  "pattern": "\\bAWS\\b(?! [Pp]artner)|\\bAmazon Web Services\\b",
+  "flags": ""
+ },
+ {
+  "name": "Azure",
+  "pattern": "\\bazure\\b(?! ?devops)",
+  "flags": "i"
+ },
+ {
+  "name": "Google Cloud",
+  "pattern": "\\bgcp\\b|\\bgoogle cloud\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Docker",
+  "pattern": "\\bdocker\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Kubernetes",
+  "pattern": "\\bkubernetes\\b|\\bk8s\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Terraform",
+  "pattern": "\\bterraform\\b",
+  "flags": "i"
+ },
+ {
+  "name": "CI/CD",
+  "pattern": "\\bci ?/ ?cd\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Linux",
+  "pattern": "\\blinux\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Jenkins",
+  "pattern": "\\bjenkins\\b",
+  "flags": "i"
+ },
+ {
+  "name": "DevOps",
+  "pattern": "\\bdev ?ops\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Git",
+  "pattern": "\\bGit\\b(?!Hub)|\\bGitLab\\b|\\bGitHub Actions\\b",
+  "flags": ""
+ },
+ {
+  "name": "Networking",
+  "pattern": "\\b(ccna|ccnp|tcp/ip|routing and switching|network engineer|firewalls?)\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Cybersecurity",
+  "pattern": "\\b(cyber ?security|information security|soc analyst|siem|penetration test|infosec)\\b",
+  "flags": "i"
+ },
+ {
+  "name": "AI",
+  "pattern": "\\b(AI|A\\.I\\.)\\b|\\bArtificial Intelligence\\b|\\bartificial intelligence\\b",
+  "flags": ""
+ },
+ {
+  "name": "Machine Learning",
+  "pattern": "\\bmachine learning\\b|=\\bML\\b",
+  "flags": "i"
+ },
+ {
+  "name": "LLM / GenAI",
+  "pattern": "\\bllms?\\b|\\bgen(erative)?[- ]?ai\\b|large language model|\\bopenai\\b",
+  "flags": "i"
+ },
+ {
+  "name": "RAG",
+  "pattern": "\\bRAG\\b|\\bretrieval[- ]augmented",
+  "flags": ""
+ },
+ {
+  "name": "AI Agents",
+  "pattern": "\\bagentic\\b|\\bai agents?\\b|\\bmulti-agent",
+  "flags": "i"
+ },
+ {
+  "name": "LangChain / LangGraph",
+  "pattern": "\\blang(chain|graph)\\b",
+  "flags": "i"
+ },
+ {
+  "name": "PyTorch",
+  "pattern": "\\bpytorch\\b",
+  "flags": "i"
+ },
+ {
+  "name": "TensorFlow",
+  "pattern": "\\btensorflow\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Computer Vision",
+  "pattern": "\\bcomputer vision\\b|\\bopencv\\b",
+  "flags": "i"
+ },
+ {
+  "name": "NLP",
+  "pattern": "\\bNLP\\b|\\bnatural language processing",
+  "flags": ""
+ },
+ {
+  "name": "Data Science",
+  "pattern": "\\bdata scien",
+  "flags": "i"
+ },
+ {
+  "name": "n8n / Automation",
+  "pattern": "\\bn8n\\b|\\bzapier\\b|\\bmake\\.com\\b|\\bworkflow automation",
+  "flags": "i"
+ },
+ {
+  "name": "RPA",
+  "pattern": "\\bRPA\\b|\\buipath\\b|\\bpower automate\\b",
+  "flags": ""
+ },
+ {
+  "name": "Manual Testing",
+  "pattern": "\\bmanual test",
+  "flags": "i"
+ },
+ {
+  "name": "Test Automation",
+  "pattern": "\\b(test|qa) automation\\b|\\bautomat(ed|ion) test",
+  "flags": "i"
+ },
+ {
+  "name": "Selenium",
+  "pattern": "\\bselenium\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Playwright",
+  "pattern": "\\bplaywright\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Cypress",
+  "pattern": "\\bCypress\\b",
+  "flags": ""
+ },
+ {
+  "name": "Postman",
+  "pattern": "\\bPostman\\b",
+  "flags": ""
+ },
+ {
+  "name": "Appium",
+  "pattern": "\\bappium\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Figma",
+  "pattern": "\\bfigma\\b",
+  "flags": "i"
+ },
+ {
+  "name": "UI/UX",
+  "pattern": "\\bui ?[/&-]? ?ux\\b|\\bux ?[/&]? ?ui\\b|\\buser experience\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Photoshop",
+  "pattern": "\\bphoto ?shop\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Illustrator",
+  "pattern": "\\badobe illustrator\\b|\\billustrator\\b",
+  "flags": "i"
+ },
+ {
+  "name": "After Effects",
+  "pattern": "\\bafter effects\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Premiere Pro",
+  "pattern": "\\bpremiere\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Video Editing",
+  "pattern": "\\bvideo edit",
+  "flags": "i"
+ },
+ {
+  "name": "3D",
+  "pattern": "\\b3D\\b|\\b3d\\b",
+  "flags": ""
+ },
+ {
+  "name": "AutoCAD / BIM",
+  "pattern": "\\bauto ?cad\\b|\\brevit\\b|=\\bBIM\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Odoo",
+  "pattern": "\\bodoo\\b",
+  "flags": "i"
+ },
+ {
+  "name": "SAP",
+  "pattern": "\\bSAP\\b",
+  "flags": ""
+ },
+ {
+  "name": "Salesforce",
+  "pattern": "\\bsalesforce\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Dynamics 365",
+  "pattern": "\\bdynamics ?(365|crm|ax|nav)\\b|\\bd365\\b|\\bbusiness central\\b",
+  "flags": "i"
+ },
+ {
+  "name": "ERPNext",
+  "pattern": "\\berp ?next\\b|\\bfrappe\\b",
+  "flags": "i"
+ },
+ {
+  "name": "ServiceNow",
+  "pattern": "\\bservice ?now\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Zoho",
+  "pattern": "\\bzoho\\b",
+  "flags": "i"
+ },
+ {
+  "name": "HubSpot",
+  "pattern": "\\bhub ?spot\\b",
+  "flags": "i"
+ },
+ {
+  "name": "GoHighLevel",
+  "pattern": "\\bgo ?high ?level\\b|=\\bGHL\\b",
+  "flags": "i"
+ },
+ {
+  "name": "SharePoint",
+  "pattern": "\\bshare ?point\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Power Platform",
+  "pattern": "\\bpower ?(apps?|platform)\\b",
+  "flags": "i"
+ },
+ {
+  "name": "NetSuite",
+  "pattern": "\\bnetsuite\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Blockchain",
+  "pattern": "\\bblock ?chain\\b|\\bsolidity\\b|\\bweb3\\b",
+  "flags": "i"
+ },
+ {
+  "name": "IoT",
+  "pattern": "\\bIoT\\b|\\bIOT\\b",
+  "flags": ""
+ },
+ {
+  "name": "Embedded",
+  "pattern": "\\bembedded (system|software|c\\b|linux|engineer)|\\bfirmware\\b",
+  "flags": "i"
+ },
+ {
+  "name": "GIS",
+  "pattern": "\\bGIS\\b",
+  "flags": ""
+ },
+ {
+  "name": "Robotics",
+  "pattern": "\\brobotics\\b|=\\bROS2?\\b",
+  "flags": "i"
+ },
+ {
+  "name": "SEO",
+  "pattern": "\\bSEO\\b",
+  "flags": ""
+ },
+ {
+  "name": "Google Ads",
+  "pattern": "\\bgoogle ads\\b|\\bppc\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Meta Ads",
+  "pattern": "\\b(meta|facebook) ads\\b|\\bads manager\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Social Media",
+  "pattern": "\\bsocial media\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Content Writing",
+  "pattern": "\\bcontent writing\\b|\\bcontent writer\\b(?!s)|\\bcopy ?writ(ing|er\\b)",
+  "flags": "i"
+ },
+ {
+  "name": "Email Marketing",
+  "pattern": "\\bemail marketing\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Amazon Marketplace",
+  "pattern": "\\bamazon (fba|seller|ppc|marketplace|store|listing|virtual)",
+  "flags": "i"
+ },
+ {
+  "name": "Lead Generation",
+  "pattern": "\\blead gen",
+  "flags": "i"
+ },
+ {
+  "name": "Cold Calling",
+  "pattern": "\\bcold[- ]call",
+  "flags": "i"
+ },
+ {
+  "name": "B2B Sales",
+  "pattern": "\\bb2b (sales|lead|outbound|saas sales|client acqui|prospect|market)",
+  "flags": "i"
+ },
+ {
+  "name": "Upwork",
+  "pattern": "\\bupwork\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Customer Support",
+  "pattern": "\\bcustomer (support|service|success)\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Medical Billing",
+  "pattern": "\\bmedical billing\\b|\\brcm\\b|\\bmedical cod(er|ing)\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Recruitment",
+  "pattern": "\\btalent acquisition\\b|\\brecruit(er|ment)\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Accounting",
+  "pattern": "\\bquick ?books\\b|\\bbookkeep|\\baccountan|\\baccounts (payable|receivable|officer)|\\bxero\\b",
+  "flags": "i"
+ },
+ {
+  "name": "Agile/Scrum",
+  "pattern": "\\bscrum\\b|\\bagile[ /-]+(method|environment|team|develop|software|process|framework|practice|principle|cerem|project)",
+  "flags": "i"
+ },
+ {
+  "name": "Jira",
+  "pattern": "\\bjira\\b",
+  "flags": "i"
+ }
+]

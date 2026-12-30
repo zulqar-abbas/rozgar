@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.wrangler/
+public/data/
+public/api/
+public/jobs/
+public/llms.txt
+public/llms-full.txt
+public/openapi.json
+public/sitemap.xml
+public/robots.txt
+src/generated/
+test-results/
+playwright-report/
+.env*
+!.env.example
+public/logos/
+.DS_Store
+# Working notes and lists that are not part of the project
+data/private/
+plans/
+tasks/
+prototypes/

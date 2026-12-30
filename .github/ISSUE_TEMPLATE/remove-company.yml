@@ -1,0 +1,15 @@
+name: Remove my company or logo
+description: You work there and want a job, the company or its logo taken down
+labels: [removal]
+body:
+  - type: input
+    id: company
+    attributes: { label: "Company" }
+    validations: { required: true }
+  - type: dropdown
+    id: what
+    attributes: { label: "What should come down?", options: [One job, All our jobs, Only our logo] }
+    validations: { required: true }
+  - type: textarea
+    id: more
+    attributes: { label: "Details", description: "The job's link if it is only one" }

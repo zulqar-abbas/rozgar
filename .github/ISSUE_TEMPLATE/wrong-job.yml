@@ -1,0 +1,15 @@
+name: Wrong or closed job
+description: A job is closed, or something about it is not right
+labels: [job]
+body:
+  - type: input
+    id: job
+    attributes: { label: "Which job?", description: "Its link on Rozgar or its title and company" }
+    validations: { required: true }
+  - type: dropdown
+    id: what
+    attributes: { label: "What is wrong?", options: [It is closed, A detail is wrong, The link does not work, Something else] }
+    validations: { required: true }
+  - type: textarea
+    id: more
+    attributes: { label: "Anything else?", description: "For a wrong detail: what does the company's page say?" }
